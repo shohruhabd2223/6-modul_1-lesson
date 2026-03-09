@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Junior - Sprite va Guruhlash (Dars 2)</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #f0f4f8; overflow: hidden; }
+        .font-mono { font-family: 'Fira Code', monospace; }
+        .text-pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .text-pdp-dark { color: #0F172A; }
+        .bg-pdp-dark { background-color: #0F172A; }
+
+        .slider-window { width: 100%; height: calc(100vh - 80px); position: relative; overflow: hidden; }
+        .slides-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+        .slide { min-width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; box-sizing: border-box; overflow-y: auto; }
+
+        /* Custom Animations */
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .reveal { animation: slideInUp 0.8s ease-out forwards; }
+
+        /* Code Block */
+        .code-container { background: #1e1e1e; border-radius: 12px; padding: 1rem; position: relative; border: 1px solid #333; box-shadow: 0 15px 35px rgba(0,0,0,0.3); width: 100%; }
+        .code-header { position: absolute; top: 0; left: 0; right: 0; height: 32px; background: #2d2d2d; border-radius: 12px 12px 0 0; display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+        /* Sprite Visuals */
+        .sprite-box { width: 60px; height: 60px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 24px; position: absolute; transition: all 0.5s ease; }
+        .group-container { width: 300px; height: 200px; background: rgba(255,255,255,0.05); border: 2px dashed #444; border-radius: 16px; position: relative; }
+
+        /* Navigation */
+        .pdp-logo-fixed { position: fixed; top: 15px; left: 24px; z-index: 100; display: flex; align-items: center; gap: 12px; }
+        .pdp-logo-circle { width: 45px; height: 45px; background: #00D1D1; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <!-- Logo -->
+    <div class="pdp-logo-fixed">
+        <div class="pdp-logo-circle"><div class="w-7 h-3.5 bg-[#0F172A] rounded-full flex items-center justify-center"><span class="text-[8px] text-[#00D1D1] font-bold mt-[-1px]">&gt;_</span></div></div>
+        <div class="flex flex-col line-none leading-none"><span class="text-pdp-dark font-black text-xl tracking-tighter leading-none">PDP</span><span class="text-pdp-cyan font-bold text-sm tracking-tight leading-none">Junior</span></div>
+    </div>
+
+    <!-- Header Controls -->
+    <header class="h-[80px] w-full flex items-center justify-end px-12 bg-white/80 backdrop-blur-md z-50 shrink-0 border-b border-gray-100 shadow-sm">
+        <div class="flex gap-4 items-center">
+            <button id="btn-prev" class="w-10 h-10 rounded-full border border-gray-200 text-gray-400 hover:border-pdp-cyan hover:text-pdp-cyan flex items-center justify-center transition-all"><i class="fas fa-chevron-left"></i></button>
+            <span id="slide-counter" class="text-sm font-bold text-gray-500 font-mono">1 / 25</span>
+            <button id="btn-next" class="w-10 h-10 rounded-full bg-pdp-cyan text-white shadow-lg flex items-center justify-center hover:bg-[#00baba] transition-all"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </header>
+
+    <main class="slider-window" id="touchArea">
+        <div class="slides-wrapper" id="slidesWrapper">
+
+            <!-- Slide 1: Welcome -->
+            <div class="slide bg-white">
+                <div class="max-w-4xl text-center">
+                    <div class="inline-block mb-6 relative">
+                        <div class="w-32 h-32 bg-pdp-cyan/10 rounded-full absolute -top-4 -left-4 animate-ping opacity-20"></div>
+                        <i class="fas fa-cubes text-9xl text-pdp-cyan animate-float"></i>
+                    </div>
+                    <span class="block text-pdp-cyan font-black tracking-widest uppercase mb-2">Dars 2</span>
+                    <h1 class="text-6xl md:text-8xl font-black text-pdp-dark tracking-tighter mb-4">Sprite va <br><span class="text-pdp-cyan">guruhlash</span></h1>
+                    <div class="w-32 h-2 bg-pdp-dark mx-auto rounded-full mt-6"></div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Definition -->
+            <div class="slide bg-slate-900 text-white">
+                <div class="max-w-4xl">
+                    <h2 class="text-4xl font-bold mb-10 text-pdp-cyan"><i class="fas fa-question-circle mr-3"></i> Sprite o'zi nima?</h2>
+                    <div class="bg-white/5 border-l-8 border-pdp-cyan p-10 rounded-r-3xl shadow-2xl reveal">
+                        <p class="text-3xl md:text-5xl font-semibold leading-tight">
+                            "Sprite - bu o'yinda ma'lum bir <span class="text-pdp-cyan">harakatni ifodalovchi</span> obyekt hisoblanadi."
+                        </p>
+                    </div>
+                    <div class="mt-12 flex justify-center gap-10">
+                        <div class="text-center animate-bounce" style="animation-delay: 0.1s;"><div class="w-20 h-20 bg-green-500 rounded-xl mb-2 flex items-center justify-center"><i class="fas fa-user-ninja text-3xl"></i></div><span class="text-xs uppercase font-bold text-gray-400">Player</span></div>
+                        <div class="text-center animate-bounce" style="animation-delay: 0.3s;"><div class="w-20 h-20 bg-red-500 rounded-xl mb-2 flex items-center justify-center"><i class="fas fa-ghost text-3xl"></i></div><span class="text-xs uppercase font-bold text-gray-400">Enemy</span></div>
+                        <div class="text-center animate-bounce" style="animation-delay: 0.5s;"><div class="w-20 h-20 bg-yellow-500 rounded-xl mb-2 flex items-center justify-center"><i class="fas fa-coins text-3xl"></i></div><span class="text-xs uppercase font-bold text-gray-400">Coin</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Context -->
+            <div class="slide bg-slate-50">
+                <div class="max-w-3xl text-center">
+                    <i class="fas fa-history text-6xl text-gray-300 mb-6"></i>
+                    <p class="text-3xl font-medium text-gray-600 leading-relaxed">
+                        Umuman olganda shu paytgacha <span class="text-pdp-dark font-bold">Sprite-siz ham</span> obyektlarni harakatlantirish imkoniyatlarini ko'rib kelyapmiz.
+                    </p>
+                    <div class="mt-10 p-6 bg-red-50 border-2 border-dashed border-red-200 rounded-2xl">
+                        <h3 class="text-xl font-bold text-red-500 mb-2">Lekin...</h3>
+                        <p class="text-gray-500 text-lg italic">Nega unda Sprite-dan foydalanishimiz kerak?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Advantages -->
+            <div class="slide bg-pdp-dark text-white">
+                <h2 class="text-4xl font-black mb-12 text-center uppercase tracking-widest">Sprite afzalliklari</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full">
+                    <div class="bg-white/5 p-8 rounded-3xl border border-white/10 hover:bg-pdp-cyan/20 transition-all group">
+                        <div class="w-16 h-16 bg-pdp-cyan rounded-2xl flex items-center justify-center mb-6 text-3xl"><i class="fas fa-layer-group"></i></div>
+                        <h3 class="text-2xl font-bold mb-4">1. Guruhlash</h3>
+                        <p class="text-gray-400">Bir necha obyektlarni bitta guruhga yig'ib boshqarish imkoniyati.</p>
+                    </div>
+                    <div class="bg-white/5 p-8 rounded-3xl border border-white/10 hover:bg-pdp-cyan/20 transition-all group">
+                        <div class="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center mb-6 text-3xl"><i class="fas fa-bolt"></i></div>
+                        <h3 class="text-2xl font-bold mb-4">2. Parallel boshqarish</h3>
+                        <p class="text-gray-400">Guruhdagi barcha obyektlarni bitta komanda bilan yangilash (update).</p>
+                    </div>
+                    <div class="bg-white/5 p-8 rounded-3xl border border-white/10 hover:bg-pdp-cyan/20 transition-all group">
+                        <div class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mb-6 text-3xl"><i class="fas fa-magic"></i></div>
+                        <h3 class="text-2xl font-bold mb-4">3. Osonlik</h3>
+                        <p class="text-gray-400">O'yin yaratish jarayonini bir necha barobar osonlashtiradi va tezlashtiradi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Class Setup -->
+            <div class="slide bg-white">
+                <div class="max-w-4xl w-full">
+                    <h2 class="text-4xl font-black mb-6 text-pdp-dark">Vorislik (Inheritance)</h2>
+                    <p class="text-xl text-gray-500 mb-8">Dastlab Sprite-ga tegishli bo'lgan hamma kodlarni <span class="text-pdp-dark font-bold">class</span> ichiga vorislab olamiz.</p>
+
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="dot bg-red-500"></div><div class="dot bg-yellow-500"></div><div class="dot bg-green-500"></div>
+                            <span class="text-[10px] text-gray-500 ml-2 font-mono uppercase">python class setup</span>
+                        </div>
+                        <pre class="mt-4"><code class="language-python">import pygame
+
+class Player(pygame.sprite.Sprite):
+    # Vorislik olish orqali Player sprite xususiyatlariga ega bo'ladi
+    pass</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Player Class Part 1 -->
+            <div class="slide bg-slate-900 text-white">
+                <div class="max-w-5xl w-full">
+                    <h2 class="text-3xl font-bold mb-8 text-pdp-cyan">Player class: __init__ metodi</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                        <div class="code-container">
+                            <pre><code class="language-python">class Player(pygame.sprite.Sprite):
+    def __init__(self):
+        super().__init__()
+        # Shakl va rang
+        self.image = pygame.Surface((50, 50))
+        self.image.fill("green")
+        # Joylashuv (Rectangle)
+        self.rect = self.image.get_rect(
+            center=(250, 350)
+        )</code></pre>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="bg-white/5 p-5 rounded-xl border-l-4 border-pdp-cyan">
+                                <span class="font-bold text-pdp-cyan">super().__init__()</span>
+                                <p class="text-sm text-gray-400 mt-1">Ona (Sprite) klassining xususiyatlarini ishga tushiradi.</p>
+                            </div>
+                            <div class="bg-white/5 p-5 rounded-xl border-l-4 border-yellow-500">
+                                <span class="font-bold text-yellow-500">self.image va self.rect</span>
+                                <p class="text-sm text-gray-400 mt-1">Har bir sprite uchun bu ikki o'zgaruvchi majburiy!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Player Movement -->
+            <div class="slide bg-white">
+                <div class="max-w-5xl w-full text-center">
+                    <h2 class="text-4xl font-black mb-8">Harakatlantirish (Update)</h2>
+                    <div class="code-container text-left mb-8">
+                        <pre><code class="language-python">def update(self):
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT]:
+        self.rect.x -= 3
+    if keys[pygame.K_RIGHT]:
+        self.rect.x += 3</code></pre>
+                    </div>
+                    <div class="flex justify-center items-center gap-12 mt-10">
+                        <div class="flex flex-col items-center">
+                            <div class="w-20 h-20 bg-green-500 rounded-lg flex items-center justify-center text-white text-3xl shadow-xl animate-pulse"><i class="fas fa-user"></i></div>
+                            <span class="mt-4 font-bold text-gray-400">Player</span>
+                        </div>
+                        <div class="text-4xl text-gray-300"><i class="fas fa-arrows-left-right"></i></div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-gray-100 rounded border-b-4 border-gray-300 flex items-center justify-center font-bold text-gray-600">&larr;</div>
+                            <div class="w-12 h-12 bg-gray-100 rounded border-b-4 border-gray-300 flex items-center justify-center font-bold text-gray-600">&rarr;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Grouping Logic -->
+            <div class="slide bg-slate-50">
+                <h2 class="text-4xl font-black mb-10 text-pdp-dark">Guruhlash va Chizish</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 w-full max-w-5xl">
+                    <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+                        <h3 class="text-xl font-bold mb-4 text-pdp-cyan">1. Obyekt olish va guruhlash</h3>
+                        <div class="code-container bg-slate-800">
+                            <pre><code class="language-python">player = Player()
+sprites = pygame.sprite.Group(player)</code></pre>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100">
+                        <h3 class="text-xl font-bold mb-4 text-pdp-cyan">2. Sikl ichida boshqarish</h3>
+                        <div class="code-container bg-slate-800">
+                            <pre><code class="language-python"># Faqat 2 ta qator bilan hammasi ishlaydi!
+sprites.draw(window)
+sprites.update()</code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 text-center p-6 bg-pdp-dark text-white rounded-2xl">
+                    <p class="text-lg">Guruhlash orqali bir necha obyektlarni <span class="text-pdp-cyan font-bold">bir vaqtda</span> boshqara olamiz.</p>
+                </div>
+            </div>
+
+            <!-- Slide 9: Enemy Class -->
+            <div class="slide bg-slate-900 text-white">
+                <div class="max-w-5xl w-full">
+                    <h2 class="text-4xl font-black mb-10"><i class="fas fa-skull-crossbones text-red-500 mr-4"></i> Enemy (Dushman) klasi</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div class="code-container">
+                            <pre><code class="language-python">class Enemy(pygame.sprite.Sprite):
+    def __init__(self, x, y):
+        super().__init__()
+        self.image = pygame.Surface((50, 50))
+        self.image.fill("red")
+        self.rect = self.image.get_rect(
+            center=(x, y)
+        )
+
+    def update(self):
+        self.rect.y += 1 # Avtomatik harakat
+        if self.rect.top > 400:
+            self.rect.bottom = 0</code></pre>
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <div class="group-container mx-auto overflow-hidden">
+                                <div class="w-10 h-10 bg-red-500 rounded absolute left-1/2 -ml-5 animate-[slideDown_3s_infinite_linear]"></div>
+                            </div>
+                            <style>
+                                @keyframes slideDown { from { top: -50px; } to { top: 200px; } }
+                            </style>
+                            <p class="text-center mt-6 text-gray-400">Dushman tepadan pastga qarab avtomatik tushib keladi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Multi-Sprite Group -->
+            <div class="slide bg-white">
+                <h2 class="text-4xl font-black mb-10">Hamma obyektlarni guruhlash</h2>
+                <div class="code-container max-w-3xl">
+                    <pre><code class="language-python">player = Player()
+enemy = Enemy(250, 0)
+
+# Hammasini bitta guruhga qo'shamiz
+sprites = pygame.sprite.Group(player, enemy)
+
+# O'yin siklida:
+sprites.update()
+sprites.draw(window)</code></pre>
+                </div>
+                <div class="mt-10 flex gap-4">
+                    <div class="w-16 h-16 bg-green-500 rounded-xl flex items-center justify-center text-white"><i class="fas fa-user"></i></div>
+                    <div class="w-16 h-16 bg-red-500 rounded-xl flex items-center justify-center text-white"><i class="fas fa-skull"></i></div>
+                    <div class="flex items-center text-3xl px-4 font-black text-gray-300">➔</div>
+                    <div class="px-8 py-4 bg-pdp-cyan text-pdp-dark font-black rounded-full shadow-lg">SPRITE GROUP</div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Collision Intro -->
+            <div class="slide bg-pdp-dark text-white">
+                <div class="max-w-4xl text-center">
+                    <div class="w-32 h-32 border-4 border-red-500 rounded-full flex items-center justify-center mx-auto mb-10 animate-pulse">
+                        <i class="fas fa-bolt text-5xl text-red-500"></i>
+                    </div>
+                    <h2 class="text-5xl font-black mb-6">To'qnashuvlar (Collisions)</h2>
+                    <p class="text-2xl text-gray-400 leading-relaxed mb-10">
+                        O'yindagi eng muhim narsa bu obyektlarning bir-biriga tegishini aniqlashdir.
+                    </p>
+                    <div class="code-container bg-red-900/20 border-red-500/30">
+                        <pre><code class="language-python">if pygame.sprite.spritecollide(player, [enemy], False):
+    print("To'qnashuv!")</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12: Collision Methods -->
+            <div class="slide bg-slate-50">
+                <h2 class="text-3xl font-black mb-10 uppercase tracking-widest text-center">To'qnashuvni aniqlash usullari</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-6xl">
+                    <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-100 flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mb-4 font-bold">1</div>
+                        <h4 class="font-bold mb-2">spritecollide</h4>
+                        <span class="text-xs text-gray-400">Sprite va Guruh o'rtasida</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-100 flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl mb-4 font-bold">2</div>
+                        <h4 class="font-bold mb-2">groupcollide</h4>
+                        <span class="text-xs text-gray-400">Guruh va Guruh o'rtasida</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-100 flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center text-2xl mb-4 font-bold">3</div>
+                        <h4 class="font-bold mb-2">collide_rect</h4>
+                        <span class="text-xs text-gray-400">2 ta Sprite o'rtasida</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl shadow-lg border border-gray-100 flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center text-2xl mb-4 font-bold">4</div>
+                        <h4 class="font-bold mb-2">collide_mask</h4>
+                        <span class="text-xs text-gray-400">Haqiqiy shakli asosida</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 13: spritecollide Detail 1 -->
+            <div class="slide bg-white">
+                <div class="max-w-5xl w-full">
+                    <h2 class="text-3xl font-black text-pdp-dark mb-8">1. spritecollide usuli</h2>
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-xl mb-8">
+                        <code class="text-xl font-bold text-blue-700">pygame.sprite.spritecollide(sprite, group, dokill=False)</code>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-6 bg-slate-50 p-6 rounded-2xl">
+                            <span class="text-3xl font-black text-gray-200">01</span>
+                            <p class="text-lg"><b>Birinchi parametr:</b> sprite - ya'ni bitta obyekt kiritiladi (masalan, Player).</p>
+                        </div>
+                        <div class="flex items-center gap-6 bg-slate-50 p-6 rounded-2xl">
+                            <span class="text-3xl font-black text-gray-200">02</span>
+                            <p class="text-lg"><b>Ikkinchi parametr:</b> group - ya'ni bir necha obyektli guruh kiritiladi (masalan, Enemies).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14: spritecollide dokill -->
+            <div class="slide bg-slate-900 text-white text-center">
+                <h2 class="text-4xl font-black mb-8">Uchinchi parametr: <span class="text-pdp-cyan">dokill</span></h2>
+                <div class="flex justify-center items-center gap-12 mb-10">
+                    <div class="bg-white/5 p-10 rounded-3xl border border-white/10 w-64">
+                        <span class="text-red-500 font-black text-4xl block mb-4">False</span>
+                        <p class="text-sm text-gray-400">To'qnashganda hech nima o'chmaydi.</p>
+                    </div>
+                    <div class="text-4xl text-gray-700 font-black">VS</div>
+                    <div class="bg-white/5 p-10 rounded-3xl border border-pdp-cyan/50 w-64">
+                        <span class="text-pdp-cyan font-black text-4xl block mb-4">True</span>
+                        <p class="text-sm text-gray-400">To'qnashgan obyekt guruhdan o'chib ketadi!</p>
+                    </div>
+                </div>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto italic">O'q dushmanga tegsa dushman yo'qolib qolishi uchun aynan "True" ishlatiladi.</p>
+            </div>
+
+            <!-- Slide 15: groupcollide -->
+            <div class="slide bg-white">
+                <div class="max-w-5xl w-full text-center">
+                    <h2 class="text-4xl font-black mb-10">2. groupcollide usuli</h2>
+                    <p class="text-2xl text-gray-500 mb-10">2 ta guruh orasidagi to'qnashuvlarni bir vaqtda aniqlash.</p>
+                    <div class="code-container bg-slate-800 text-left mb-8">
+                        <pre><code class="language-python"># Masalan: O'qlar dushmanlarga tegsa
+pygame.sprite.groupcollide(bullets, enemies, dokilla=True, dokillb=True)</code></pre>
+                    </div>
+                    <div class="flex justify-center gap-4 mt-10">
+                        <div class="px-6 py-3 bg-blue-500 text-white rounded-lg font-bold">Guruh 1 (O'qlar)</div>
+                        <div class="flex items-center text-2xl"><i class="fas fa-times"></i></div>
+                        <div class="px-6 py-3 bg-red-500 text-white rounded-lg font-bold">Guruh 2 (Dushmanlar)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 16: collide_rect -->
+            <div class="slide bg-slate-50">
+                <h2 class="text-4xl font-black mb-8">3. collide_rect usuli</h2>
+                <div class="max-w-4xl text-center">
+                    <div class="bg-white p-10 rounded-3xl shadow-xl border border-gray-100 inline-block mb-10">
+                        <code class="text-2xl font-black text-green-600">pygame.sprite.collide_rect(sprite1, sprite2)</code>
+                    </div>
+                    <p class="text-xl text-gray-500">Bu usul faqat 2 ta sprite (obyekt) orasidagi to'qnashuvni qaytaradi (True/False).</p>
+                    <div class="mt-10 flex justify-center gap-2">
+                        <div class="w-20 h-20 border-4 border-dashed border-gray-300 rounded flex items-center justify-center text-gray-300"><i class="fas fa-box"></i></div>
+                        <div class="w-20 h-20 border-4 border-dashed border-red-400 bg-red-50 rounded flex items-center justify-center text-red-400 animate-pulse"><i class="fas fa-box"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 17: collide_mask Intro -->
+            <div class="slide bg-slate-900 text-white">
+                <h2 class="text-4xl font-black mb-10">4. collide_mask usuli</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl items-center">
+                    <div>
+                        <div class="bg-pdp-cyan/10 p-8 rounded-3xl border border-pdp-cyan/20 mb-8">
+                            <p class="text-xl leading-relaxed">Bu usul sprite rasmlarining <span class="text-pdp-cyan font-bold">haqiqiy shakli</span> (piksel darajasida) asosida to'qnashuvni aniqlaydi.</p>
+                        </div>
+                        <code class="text-lg bg-black/50 p-4 rounded-xl block">pygame.sprite.collide_mask(s1, s2)</code>
+                    </div>
+                    <div class="bg-white/5 p-10 rounded-3xl border border-white/10 text-center">
+                        <div class="relative w-40 h-40 mx-auto">
+                            <i class="fas fa-dragon text-8xl text-purple-500 absolute top-0 left-0 opacity-50"></i>
+                            <i class="fas fa-fire text-5xl text-orange-500 absolute bottom-0 right-0 animate-pulse"></i>
+                        </div>
+                        <p class="mt-8 text-sm text-gray-400">Rect-ga nisbatan ancha aniqroq usul hisoblanadi.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 18: Mask Deep Dive -->
+            <div class="slide bg-white">
+                <div class="max-w-4xl text-center">
+                    <h2 class="text-3xl font-bold mb-6">Nega Mask kerak?</h2>
+                    <div class="flex justify-center gap-20 mt-12">
+                        <div class="flex flex-col items-center">
+                            <div class="w-32 h-32 border-2 border-red-500 flex items-center justify-center relative bg-red-50">
+                                <i class="fas fa-star text-7xl text-gray-200"></i>
+                                <div class="absolute inset-0 border-2 border-red-500"></div>
+                            </div>
+                            <span class="mt-4 font-bold">Rect (To'rtburchak)</span>
+                            <span class="text-xs text-red-500">Aniqligi past</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-32 h-32 flex items-center justify-center relative">
+                                <i class="fas fa-star text-7xl text-pdp-cyan drop-shadow-lg"></i>
+                                <svg class="absolute inset-0 w-full h-full text-pdp-cyan opacity-40" viewBox="0 0 100 100"><path d="M50 0 L61 35 L98 35 L68 57 L79 91 L50 70 L21 91 L32 57 L2 35 L39 35 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4"/></svg>
+                            </div>
+                            <span class="mt-4 font-bold">Mask (Piksel)</span>
+                            <span class="text-xs text-pdp-cyan">Juda yuqori aniqlik</span>
+                        </div>
+                    </div>
+                    <p class="mt-12 text-gray-500 italic">Kelajakda bu usul haqida hali chuqurroq tanishamiz.</p>
+                </div>
+            </div>
+
+            <!-- Slide 19: Coding Recap -->
+            <div class="slide bg-slate-900 text-white">
+                <h2 class="text-4xl font-black mb-8 text-pdp-cyan">Yakuniy Kod Ko'rinishi</h2>
+                <div class="code-container max-w-4xl max-h-[400px] overflow-y-auto">
+                    <pre><code class="language-python"># O'yin sikli ichida
+running = True
+while running:
+    # 1. Hodisalarni tekshirish
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    # 2. To'qnashuvni tekshirish
+    if pygame.sprite.spritecollide(player, enemy_group, False):
+        print("Siz yutqazdingiz!")
+
+    # 3. Yangilash va Chizish
+    screen.fill("black")
+    all_sprites.update()
+    all_sprites.draw(screen)
+
+    pygame.display.update()</code></pre>
+                </div>
+            </div>
+
+            <!-- Slide 20: Visual Result -->
+            <div class="slide bg-white">
+                <h2 class="text-3xl font-bold mb-10">O'yin natijasi</h2>
+                <div class="w-[300px] h-[400px] bg-black rounded-3xl border-8 border-slate-800 shadow-2xl relative overflow-hidden">
+                    <div class="absolute top-4 right-4 flex gap-1"><div class="w-2 h-2 rounded-full bg-red-500"></div><div class="w-2 h-2 rounded-full bg-yellow-500"></div><div class="w-2 h-2 rounded-full bg-green-500"></div></div>
+
+                    <!-- Player -->
+                    <div class="w-8 h-8 bg-green-500 rounded absolute bottom-10 left-1/2 -ml-4 shadow-[0_0_15px_rgba(34,197,94,0.5)]"></div>
+
+                    <!-- Enemies -->
+                    <div class="w-8 h-8 bg-red-500 rounded absolute top-20 left-10 animate-bounce"></div>
+                    <div class="w-8 h-8 bg-red-500 rounded absolute top-40 right-10 animate-pulse"></div>
+                    <div class="w-8 h-8 bg-red-500 rounded absolute top-10 right-20"></div>
+                </div>
+                <p class="mt-6 font-mono text-xs text-gray-400 uppercase tracking-tighter">pygame window mockup</p>
+            </div>
+
+            <!-- Slide 21: Homework 1 -->
+            <div class="slide bg-slate-50">
+                <div class="max-w-4xl w-full bg-white p-10 rounded-[3rem] shadow-2xl border-t-8 border-orange-500 relative">
+                    <div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-orange-500 text-white p-4 rounded-full shadow-lg border-4 border-white">
+                        <i class="fas fa-home text-4xl"></i>
+                    </div>
+                    <h2 class="text-5xl font-black text-center mt-6 mb-10 text-pdp-dark tracking-tighter uppercase">Homework</h2>
+
+                    <div class="bg-orange-50 p-8 rounded-3xl border border-orange-100">
+                        <ul class="space-y-6 text-xl font-semibold text-gray-700">
+                            <li class="flex items-start gap-4">
+                                <span class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center shrink-0 mt-1">1</span>
+                                <p>Darsda o’tilgan mavzularni (Sprite, Group, Collision) qayta takrorlash.</p>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center shrink-0 mt-1">2</span>
+                                <p>Ushbu loyihani obyektlarni to'qnashish qismini <span class="text-orange-600 font-black">spritecollide</span> usuli yordamida bajaring!</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 22: Practical Task -->
+            <div class="slide bg-white">
+                <h2 class="text-4xl font-black mb-10 text-center">Amaliy Vazifa Vizuali</h2>
+                <div class="flex flex-col items-center">
+                    <div class="w-[300px] h-[300px] bg-black rounded-xl relative shadow-2xl border-4 border-slate-700">
+                        <!-- Green enemies group -->
+                        <div class="w-6 h-6 bg-green-500 absolute top-10 left-10 rounded animate-ping"></div>
+                        <div class="w-6 h-6 bg-green-500 absolute top-5 left-32 rounded"></div>
+                        <div class="w-6 h-6 bg-green-500 absolute top-16 right-10 rounded animate-ping" style="animation-delay: 1s"></div>
+                        <div class="w-6 h-6 bg-green-500 absolute top-24 left-20 rounded"></div>
+                        <div class="w-6 h-6 bg-green-500 absolute top-32 right-32 rounded"></div>
+
+                        <!-- Player (White) -->
+                        <div class="w-8 h-8 bg-white absolute bottom-10 left-1/2 -ml-4 flex items-center justify-center rounded">
+                             <div class="w-2 h-2 bg-black rounded-full mb-2"></div>
+                        </div>
+                    </div>
+                    <p class="mt-10 text-xl font-bold text-gray-400 max-w-lg text-center">
+                        Ekranda bir nechta yashil kvadratlar (Enemies) bo'lsin va oq kvadrat (Player) ular bilan to'qnashganda terminalga xabar chiqsin!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 23: Conclusion -->
+            <div class="slide bg-pdp-dark text-white text-center">
+                <div class="w-32 h-32 bg-pdp-cyan rounded-full flex items-center justify-center mx-auto mb-10 shadow-[0_0_50px_rgba(0,209,209,0.5)]">
+                    <i class="fas fa-check text-5xl"></i>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black mb-6 uppercase tracking-tighter">Mavzu shulardan <br>iborat edi</h1>
+                <p class="text-3xl text-gray-500 font-light italic mt-8">Savollar bormi?</p>
+
+                <button id="btn-restart" class="mt-16 bg-pdp-cyan text-pdp-dark px-12 py-5 rounded-full font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-2xl">
+                    <i class="fas fa-redo-alt mr-2"></i> Boshiga qaytish
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- JS Logic -->
+    <script>
+        (function() {
+            hljs.highlightAll();
+
+            let currentSlide = 0;
+            const wrapper = document.getElementById('slidesWrapper');
+            const counter = document.getElementById('slide-counter');
+            const total = document.querySelectorAll('.slide').length;
+
+            function update() {
+                wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+                counter.innerText = `${currentSlide + 1} / ${total}`;
+
+                // Add reveal animation to current slide elements
+                const currentSlideEl = document.querySelectorAll('.slide')[currentSlide];
+                currentSlideEl.querySelectorAll('h1, h2, p, .code-container, .grid > div').forEach((el, i) => {
+                    el.style.opacity = '0';
+                    el.style.animation = 'none';
+                    setTimeout(() => {
+                        el.style.animation = `slideInUp 0.6s ease-out ${i * 0.1}s forwards`;
+                    }, 50);
+                });
+            }
+
+            function nextSlide() { if(currentSlide < total - 1) { currentSlide++; update(); } }
+            function prevSlide() { if(currentSlide > 0) { currentSlide--; update(); } }
+
+            document.getElementById('btn-next').addEventListener('click', nextSlide);
+            document.getElementById('btn-prev').addEventListener('click', prevSlide);
+            document.getElementById('btn-restart').addEventListener('click', () => { currentSlide = 0; update(); });
+
+            document.addEventListener('keydown', (e) => {
+                if(e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+                if(e.key === 'ArrowLeft') prevSlide();
+            });
+
+            // Touch support
+            let touchStartX = 0;
+            const touchArea = document.getElementById('touchArea');
+            touchArea.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX, {passive: true});
+            touchArea.addEventListener('touchend', e => {
+                let touchEndX = e.changedTouches[0].screenX;
+                if (touchStartX - touchEndX > 50) nextSlide();
+                if (touchEndX - touchStartX > 50) prevSlide();
+            }, {passive: true});
+
+            update();
+        })();
+    </script>
+</body>
+</html>
